@@ -9,10 +9,155 @@
 
 img {
   display: block;
-  width: 100%;
+  max-width: 100%;
+  height: auto;
+}
+
+:root {
+  /* Sizing */
+  --small-sizing: 8px;
+  --medium-sizing: 16px;
+
+  /* Font */
+  --large-font-size: 24px;
+  --light-font-weight: 300;
+
+  /* Color */
+  --blue: hsl(215, 51%, 70%);
+  --white: hsl(0, 0%, 100%);
+  --cyan: hsl(178, 100%, 50%);
 }
 
 /* General Styles */
 body {
   font-family: "Outfit", sans-serif;
+  background-color: hsl(217, 54%, 11%);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+a {
+  text-decoration: none;
+}
+
+/* Default CSS */
+.container {
+  background-color: #0c182c;
+  padding: 16px;
+  max-width: 375px;
+}
+
+.card {
+  width: 100%;
+  background-color: hsl(216, 50%, 16%);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: var(--medium-sizing);
+  border-radius: 13px;
+  box-shadow: 0 24px 24px 0px rgba(0, 0, 0, 0.15);
+}
+
+.card-image-link {
+  position: relative;
+  overflow: hidden;
+  display: block;
+  border-radius: var(--small-sizing);
+}
+
+.card-image-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    url("/images/icon-view.svg") center / 48px no-repeat,
+    hsla(178, 100%, 50%, 0.5);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.card-image-link:hover::after,
+.card-image-link:focus-visible::after {
+  opacity: 1;
+}
+
+.card-image {
+  border-radius: var(--small-sizing);
+}
+
+.card-title {
+  margin-top: var(--medium-sizing);
+}
+
+.card-title a {
+  color: var(--white);
+  font-size: var(--large-font-size);
+  font-weight: 600;
+  transition: color 0.3s ease;
+}
+
+.card-title a:hover,
+.card-title a:focus-visible,
+.full-name:hover,
+.full-name:focus-visible {
+  color: var(--cyan);
+}
+
+.description {
+  font-size: 16px;
+  color: var(--blue);
+  font-weight: var(--light-font-weight);
+  margin-top: var(--medium-sizing);
+  padding-right: var(--medium-sizing);
+}
+
+.info {
+  margin-top: var(--medium-sizing);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: var(--medium-sizing);
+  border-bottom: 1px solid hsl(215, 32%, 27%);
+}
+
+.ethereum,
+.time {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ethereum-price {
+  color: var(--cyan);
+  font-weight: 500;
+}
+
+.clock {
+  color: var(--blue);
+  font-weight: var(--light-font-weight);
+}
+
+.avatar {
+  margin-top: var(--medium-sizing);
+  display: flex;
+  align-items: center;
+  gap: var(--medium-sizing);
+}
+
+.avatar-image {
+  border: 1px solid var(--white);
+  border-radius: 50%;
+  width: 30px;
+}
+
+.creation {
+  color: var(--blue);
+  font-weight: var(--light-font-weight);
+}
+
+.full-name {
+  color: var(--white);
+  transition: color 0.3s ease;
 }
