@@ -72,7 +72,7 @@ a {
   position: absolute;
   inset: 0;
   background:
-    url("/images/icon-view.svg") center / 48px no-repeat,
+    url("../images/icon-view.svg") center / 48px no-repeat,
     hsla(178, 100%, 50%, 0.5);
   opacity: 0;
   transition: opacity 0.3s ease;
